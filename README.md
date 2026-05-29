@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# React Assignment - Aforro Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React dashboard application built with TypeScript and Vite.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Before you begin, ensure you have the following installed on your system:
+- **Node.js** (v16 or higher) - [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **Git** - [Download here](https://git-scm.com/)
 
-## React Compiler
+## Setup Instructions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Step 1: Clone the Project
+```bash
+git clone <repository-url>
+cd react_assignment_aforro
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Step 2: Install Dependencies
+```bash
+npm install
 ```
+This will install all required packages listed in `package.json`.
+
+### Step 3: Start Development Server
+```bash
+npm run dev
+```
+The application will start on `http://localhost:5173` (or another available port if 5173 is in use).
+
+---
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Build the project for production |
+| `npm run lint` | Run ESLint to check code quality |
+| `npm run preview` | Preview the production build locally |
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Headers/
+│   │   ├── sidebar/
+│   │   └── topnavbar/
+│   ├── sections/
+│   │   ├── customer-satisfaction/
+│   │   ├── insights/
+│   │   ├── revenue/
+│   │   ├── sales/
+│   │   ├── salesmap/
+│   │   ├── target/
+│   │   ├── top-products/
+│   │   └── volumeservices/
+│   └── statscard/
+├── pages/
+│   └── dashboard/
+├── data/
+├── App.tsx
+└── main.tsx
+```
+
+---
+
+## Quick Start (One Command)
+
+If you prefer to run everything in one command:
+```bash
+npm install && npm run dev
+```
+
+---
+
+## Troubleshooting
+
+- **Port already in use**: The dev server will automatically use another port if 5173 is taken
+- **npm install fails**: Try clearing npm cache with `npm cache clean --force` and retry
+- **Module not found errors**: Make sure all dependencies are installed by running `npm install`
+
+---
+
+## Notes
+
+- This project uses **Vite** for fast development and build processes
+- **TypeScript** is configured for type safety
+- **ESLint** is configured for code quality checks
